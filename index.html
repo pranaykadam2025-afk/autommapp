@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Motivational Message App</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    text-align: center;
+}
+
+/* ===== BACKGROUND ===== */
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dbeafe, #fce7f3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.wrapper{
+    width: 90%;
+    max-width: 750px;
+}
+
+/* ===== HEADING ===== */
+h1{
+    font-size: 48px;
+    color: #1e293b;
+    margin-bottom: 30px;
+}
+
+/* ===== CARD ===== */
+.fc{
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow: 0 25px 55px rgba(0,0,0,0.25);
+}
+
+/* ===== MESSAGE ===== */
+#msg{
+    font-size: 28px;
+    color: #334155;
+    line-height: 1.7;
+}
+
+/* ===== AUTHOR ===== */
+.author{
+    font-size: 22px;
+    color: #64748b;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+/* ===== LOADING ===== */
+.loading{
+    color: #64748b;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px){
+    h1{
+        font-size: 36px;
+    }
+    #msg{
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <h1>✨ Daily Motivation ✨</h1>
+
+    <div class="fc">
+        <div id="msg" class="loading">Loading motivation...</div>
+    </div>
+</div>
+
+<script>
+function show(){
+    let msg = document.getElementById("msg");
+    let url = "https://quotes-api-self.vercel.app/quote";
+
+    fetch(url)
+    .then(res => {
+        if(!res.ok){
+            throw new Error("Network response failed");
+        }
+        return res.json();
+    })
+    .then(data => {
+        // VALIDATION
+        if(!data.quote || !data.author){
+            msg.innerHTML = "⚠️ Invalid data received";
+            return;
+        }
+
+        msg.innerHTML = `
+            ${data.quote}
+            <div class="author">— ${data.author}</div>
+        `;
+    })
+    .catch(err => {
+        msg.innerHTML = "⚠️ Unable to load motivation. Please try again.";
+        console.error(err);
+    });
+}
+
+// Initial load
+show();
+
+// Auto refresh every 5 seconds
+setInterval(show, 5000);
+</script>
+
+</body>
+</html>
